@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint."
 title: "Exact Counting Constraint Satisfaction Problems in Prime-Field Rank Logic"
-version: "1.0.0"
-date-released: "2026-12-07"
+version: "1.0.1"
+doi: "10.5281/zenodo.24939376"
+date-released: "2026-12-08"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -26,6 +27,7 @@ keywords:
   - strong balance
 preferred-citation:
   type: unpublished
+  doi: "10.5281/zenodo.24939376"
   title: "Exact Counting Constraint Satisfaction Problems in Prime-Field Rank Logic"
   authors:
     - family-names: Peng
@@ -36,4 +38,4 @@ preferred-citation:
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
-  version: "1.0.0"
+  version: "1.0.1"

@@ -4,8 +4,8 @@
       "id": "publication-preprint"
     },
     "title": "Exact Counting Constraint Satisfaction Problems in Prime-Field Rank Logic",
-    "publication_date": "2026-12-07",
-    "version": "1.0.0",
+    "publication_date": "2026-12-08",
+    "version": "1.0.1",
     "publisher": "Zenodo",
     "creators": [
       {
@@ -39,7 +39,7 @@
         "affiliations": []
       }
     ],
-    "description": "<p>For a fixed finite relational template, definability of the full homomorphism count in finitary prime-field rank logic is equivalent to strong balance and inclusion of every scalar equation characteristic pp-constructible from the singleton expansion. The proof computes fibre orders in true solution projections by centralizer separation and weighted coordinate elimination. Failure of strong balance gives an order-free reduction from exact bipartite independent-set counting. The same criterion classifies binary thresholds and specializes to fixed-point logic with counting.</p>",
+    "description": "<p>For a fixed finite relational template B, this paper determines when fixed-point logic with counting and rank over a prescribed set of prime fields defines every bit of the homomorphism count on unordered inputs. The criterion is strong balance together with inclusion of every prime for which the singleton expansion of B primitive-positively constructs scalar linear equations over that field. It also characterizes comparison with a binary threshold. The upper bound measures affine fibres by ranks and carries their sizes through successive quotients. Failure of strong balance yields a uniform reduction from exact bipartite independent-set counting using counting queries and interpolation.</p><p><strong>Version 1.0.1.</strong> The revision gives the local-to-global rank calculation on three-element domains, including isolated variables. A six-site example illustrates how two extendible label pairs contribute eight and four solutions. The proof now states the algebraic hypotheses on affine observations and decomposes the lower bound into its uniform counting queries and interpolation steps.</p>",
     "subjects": [
       {
         "subject": "Counting constraint satisfaction"
@@ -59,6 +59,39 @@
     "rights": [
       {
         "id": "cc-by-4.0"
+      },
+      {
+        "id": "mit"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/exact-counting-csp-prime-field-rank-logic/releases/tag/v1.0.1",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementedby"
+        }
+      },
+      {
+        "identifier": "https://hexagonmath.org/2612.00676v1",
+        "scheme": "url",
+        "relation_type": {
+          "id": "references"
+        }
+      },
+      {
+        "identifier": "https://hexagonmath.org/2612.00515v3",
+        "scheme": "url",
+        "relation_type": {
+          "id": "references"
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.24788160",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "references"
+        }
       }
     ]
   },
