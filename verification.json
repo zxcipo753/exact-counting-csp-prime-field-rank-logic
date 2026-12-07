@@ -1,0 +1,157 @@
+{
+  "checks": {
+    "balanced_cube_tables": 8,
+    "boolean_ternary_relations": 256,
+    "centralizer_tests": {
+      "A4": {
+        "atom_images": 2,
+        "fibres": 4,
+        "multigroup_fibres": 0
+      },
+      "C3^2:C2": {
+        "atom_images": 21,
+        "fibres": 27,
+        "multigroup_fibres": 0
+      },
+      "C3^3:C2": {
+        "atom_images": 85,
+        "fibres": 126,
+        "multigroup_fibres": 26
+      },
+      "C5:C4": {
+        "atom_images": 3,
+        "fibres": 7,
+        "multigroup_fibres": 0
+      },
+      "D8": {
+        "atom_images": 13,
+        "fibres": 11,
+        "multigroup_fibres": 0
+      },
+      "GL2(3)": {
+        "atom_images": 4,
+        "fibres": 33,
+        "multigroup_fibres": 0
+      },
+      "Q8": {
+        "atom_images": 13,
+        "fibres": 11,
+        "multigroup_fibres": 0
+      },
+      "S3 wr C2": {
+        "atom_images": 14,
+        "fibres": 19,
+        "multigroup_fibres": 0
+      },
+      "S3 x S3": {
+        "atom_images": 32,
+        "fibres": 47,
+        "multigroup_fibres": 8
+      },
+      "SL2(3)": {
+        "atom_images": 3,
+        "fibres": 16,
+        "multigroup_fibres": 0
+      }
+    },
+    "centralizer_transposition_splits": [
+      2,
+      60
+    ],
+    "coupled_module_lifts": [
+      972,
+      9216
+    ],
+    "discriminator_subdirect_relations": 11,
+    "equivalence_graph_counts": 192,
+    "exposed_face": {
+      "bipartite_graphs": 31,
+      "row_strings": 5461
+    },
+    "failed_cell_reconstruction": "4/5",
+    "gated_counts": [
+      36,
+      48,
+      36,
+      48
+    ],
+    "group_coset_counts": [
+      {
+        "layer_orders": [
+          9,
+          2
+        ],
+        "name": "S3",
+        "solutions": 18
+      },
+      {
+        "layer_orders": [
+          16,
+          3
+        ],
+        "name": "A4",
+        "solutions": 48
+      },
+      {
+        "layer_orders": [
+          3600
+        ],
+        "name": "A5",
+        "solutions": 3600
+      },
+      {
+        "layer_orders": [
+          4,
+          16,
+          3
+        ],
+        "name": "SL2(3)",
+        "solutions": 192
+      },
+      {
+        "layer_orders": [
+          4,
+          60
+        ],
+        "name": "SL2(5)",
+        "solutions": 240
+      }
+    ],
+    "incoherent_chart_failures": 5832,
+    "loop": {
+      "layer_dimensions": [
+        1,
+        2
+      ],
+      "solutions": 8
+    },
+    "nand_polymorphism_counts": [
+      1,
+      2,
+      3
+    ],
+    "opposition_count": 384,
+    "opposition_factors": [
+      6,
+      4
+    ],
+    "parity_moment_dimensions": [
+      2,
+      2,
+      2,
+      3
+    ],
+    "pinning_with_nullary_flags": 11444,
+    "prime_power_matrix_cases": 368,
+    "proper_modules_with_full_pairs": [
+      0,
+      0,
+      0,
+      36,
+      0,
+      9
+    ],
+    "threshold_searches": 2046
+  },
+  "status": "passed"
+}

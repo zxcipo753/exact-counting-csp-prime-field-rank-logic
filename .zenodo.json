@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Exact Counting Constraint Satisfaction Problems in Prime-Field Rank Logic",
+    "publication_date": "2026-12-07",
+    "version": "1.0.0",
+    "publisher": "Zenodo",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Wu, Peiwei",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "description": "<p>For a fixed finite relational template, definability of the full homomorphism count in finitary prime-field rank logic is equivalent to strong balance and inclusion of every scalar equation characteristic pp-constructible from the singleton expansion. The proof computes fibre orders in true solution projections by centralizer separation and weighted coordinate elimination. Failure of strong balance gives an order-free reduction from exact bipartite independent-set counting. The same criterion classifies binary thresholds and specializes to fixed-point logic with counting.</p>",
+    "subjects": [
+      {
+        "subject": "Counting constraint satisfaction"
+      },
+      {
+        "subject": "Finite model theory"
+      },
+      {
+        "subject": "Rank logic"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  },
+  "files": {
+    "default_preview": "exact-counting-csp-prime-field-rank-logic.pdf"
+  }
+}

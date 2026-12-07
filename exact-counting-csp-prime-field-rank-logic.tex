@@ -1,0 +1,490 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=.92in,bottom=.96in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor,needspace,placeins}
+\definecolor{ink}{RGB}{32,67,89}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Exact Counting Constraint Satisfaction Problems in Prime-Field Rank Logic},pdfauthor={Qian Peng and Peiwei Wu}}
+\raggedbottom
+\setlength\emergencystretch{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FPR}{\mathrm{FPR}}
+\newcommand{\FPC}{\mathrm{FPC}}
+\newcommand{\CSP}{\operatorname{CSP}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hx}[1]{\href{https://hexagonmath.org/#1}{Hexagon:#1}}
+\title{Exact Counting Constraint Satisfaction Problems\\in Prime-Field Rank Logic}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the fixed finite relational templates for which prime-field rank logic defines the binary expansion of the number of homomorphisms from an unordered input. Two conditions are necessary and sufficient: strong balance and access to every characteristic in which the singleton expansion of the template primitive-positively constructs scalar linear equations. For the upper bound we eliminate coordinates in true images of the solution relation. At an abelian congruence, equality of pulled-back centralizers separates the fibre into factors whose orders can be measured after a single local pin. At a nonabelian monolith, bijective projections determine which weights must be summed together. For the lower bound we interpret exact bipartite independent-set counting from any failure of strong balance. This yields inexpressibility independently of complexity-class separations. The prescribed-characteristic decision theorem and the finite-group moment theorem enter the upper bound as external inputs.
+\end{abstract}
+
+\section{The count and its characteristics}
+Fix a finite relational structure \(B\) of finite signature. An input \(I\) is a finite structure of that signature, with no order on its universe. Write \(N_B(I)=|\Hom(I,B)|\). The decision problem records whether this integer is positive. Even for a template whose decision problem has the constant answer yes, different bits of the count can carry an obstruction in a specific characteristic.
+
+A primitive positive (pp) formula uses conjunction, existential quantification, atomic relations and equality. A pp-power of \(C\) has a fixed power of its domain as universe and pp-definable relations on tuples. We say that \(C\) \emph{pp-constructs} \(D\) if some such power is homomorphically equivalent to \(D\). A pp-defined domain below is realized inside such a power with unused tuples isolated. Write \(B^+\) for the expansion by all singleton unary predicates. For the field \(\F_p\) let \(L_p\) have the ternary relations \(x+y-z=b\), one for each \(b\in\F_p\), and put
+\[
+ S(C)=\{p:C\text{ pp-constructs }L_p\}.
+\]
+Signed ternary rows also express pins and fixed affine cosets of bounded arity by fixed pp gadgets. For example \(x+x-x=b\) pins \(x\).
+
+For each pp relation \(R(\mathbf x,\mathbf y,\mathbf z)\), form the matrix with entry \(\#\{\mathbf z:R(\mathbf x,\mathbf y,\mathbf z)\}\). The variable blocks are disjoint and may be empty. The template is \emph{strongly balanced} if every such matrix is \emph{block rank one}: each nonzero support component has rational rank one, hence rectangular support \cite{dr}.
+
+\begin{theorem}[Exact counting]\label{th:main}
+Let \(d=|B|\), \(n=|V(I)|\), and let \(\Omega\) be any set of primes, finite or infinite. In classic finitary fixed-point logic with counting and the rank operators of \(\Omega\), the following are equivalent.
+\begin{enumerate}
+\item The full bit graph of \(N_B\) is definable. Its arguments besides \(I\) are a fixed-length tuple of digits from the ordered number sort \(\{0,\ldots,n\}\). In base \(n+1\) the tuple denotes \(i\); for \(0\le i\le \lceil n\log_2(d+1)\rceil\) the answer is bit \(i\) of \(N_B(I)\), least significant first, and is zero above this range. The tuple length depends only on \(d\) and covers the whole range for every \(n\ge1\). For \(n=0\) the unique tuple indexes bit zero. The empty map counts once exactly when the nullary facts are compatible. For \(d=0<n\) the count is zero; for \(d=1\) test the unique map on all facts.
+\item The binary threshold query \(N_B(I)\ge\tau\) is definable, with the nonnegative threshold on a separate ordered bit domain (equivalently a bit predicate on ordered numeric positions sufficient for the count).
+\item \(B\) is strongly balanced and \(S(B^+)\subseteq\Omega\).
+\end{enumerate}
+\end{theorem}
+In particular exact counting belongs to \(\FPC\) precisely for the strongly balanced templates with \(S(B^+)=\varnothing\). The upper bound uses one formula for each fixed template. On its positive side only finitely many characteristics are needed.
+
+The bit convention matters even for affine relations. Lift every relation of \(L_3\) to \(L_3\times[4]\) by ignoring the second coordinate. Its count is \(4^nN_{L_3}(I)\). At \(n\ge1\) every bit indexed by a single member of \(\{0,\ldots,n\}\) vanishes. Projection and a fixed section retain the characteristic-three obstruction in the full answer. For \(d\ge1\), the linear bound on the index follows from \(N_B(I)\le d^n\); all positions beyond the stated range can equivalently be answered by zero extension of ordinary integer arithmetic.
+
+The occurrence of \(B^+\) is equally essential. The homogeneous addition graph \(x+y=z\) on \(\F_p\) retracts to \(\{0\}\). With singleton pins it expresses all rows of \(L_p\), by a partial sum and a fixed translation. Its systems are homogeneous and their counts are powers of \(p\) given by nullity. Thus its exact spectrum is \(\{p\}\), although its decision core has empty spectrum.
+
+\paragraph{From thresholds back to bits.}
+Put \(L=1+n\lceil\log_2\max(2,d)\rceil\). A bit formula yields a threshold formula by lexicographic comparison from the highest significant bit, ignoring leading zeros; a significant threshold bit at index at least \(L\) gives a negative answer. Conversely, given a threshold formula, use an inflationary fixed point on the \(L\) ordered positions. Maintain a completed-position predicate and a one-bit predicate. At the greatest incomplete position \(j\), interpret the proposed threshold as the settled prefix, followed by one at \(j\) and zeros below. Evaluate the threshold formula on \(I\) with this interpreted bit domain. Always mark \(j\) completed and enter a one exactly on acceptance. Inductively the settled prefix is the largest prefix whose zero extension is at most \(N_B(I)\). Thus after \(L\) steps the one-bit predicate is the full binary answer. The update contains one occurrence of the threshold formula with a definable parameter relation. No new characteristic occurs. At \(n=0\) the direct convention of the theorem applies.
+
+\Needspace{7\baselineskip}
+\subsection{The obstacle in passing from decision to counting}
+Bulatov's dichotomy \cite{bul} and Dyer and Richerby's effective strong-balance criterion \cite{dr} settle the ordinary computational boundary. Their algorithms may order coordinates or specify a realizable refinement of a whole tuple. In an unordered structure even a component with just two readings can have an automorphism exchanging them. The prescribed-prime decision theorem \cite{spec} tells us which local pins extend. It gives access to the true relation of solutions on bounded scopes, while the number of extensions can depend on unbounded correlations.
+
+Our upper bound carries positive rational unary weights on successive images of the solution set. It attributes the number lost at a quotient to an observable label, so that the next quotient still receives the correct weights. Sections~\ref{sec:observation}--\ref{sec:induction} establish the rank measurement, the fibre decomposition and the induction. Section~\ref{sec:lower} gives the converse by an interpretation from a failed balance matrix. Sections~\ref{sec:examples}--\ref{sec:concrete} give explicit spectra and counting formulas.
+
+For comparison, Creignou and Hermann classify ordinary Boolean exact counting \cite{ch}. Dawar and Wang study the optimal value in finite-valued CSPs \cite{dw}; Wang's thesis treats the descriptive complexity of constraint problems \cite{wang}. The STACS papers of Kazeminia and Bulatov concern fixed-modulus relational counts \cite{kb,bk}. Graham's graph-target classification and reductions concern residues modulo prime powers \cite{graham}. A search of the literature through 7 December 2026 located no earlier classification of the full bit graph for arbitrary fixed relational targets on unordered inputs. The prime-power kernel count in Section~\ref{sec:concrete} is already a consequence of Baiandin's ideal-membership theorem \cite{bai}.
+
+\section{True projections and affine observations}\label{sec:observation}
+We write \(\FPC\) for fixed-point logic with counting and \(\FPR_\Omega\) for its extension by rank over each \(\F_p\), \(p\in\Omega\). We use a two-sorted presentation of \(\FPR_\Omega\) with the usual ordered number sort. Each formula has finite syntax. An interpretation with polynomially many numeric parameters gives a family of queries in a single formula. Larger ordered counters are digit tuples. Counting on a definable equivalence quotient groups representatives by class size \(j\) and divides the size-\(j\) subtotal by \(j\). In pulling back a rank term we may repeat identical rows and columns. Parallel queries, fixed-depth compositions and ordered polynomial-time arithmetic thus preserve the available characteristics.
+
+Suppose now that \(B\) is strongly balanced and nonempty. Naming values preserves balance: move every named element in a pp definition to an extra row variable, reuse it at every occurrence, and restrict the resulting matrix to the prescribed row labels. Equivalently, condition on those entries of the free row tuple. Strong balance implies strong rectangularity and a Mal'tsev polymorphism \cite{bul,dr}. Put \(A=\Pol(B^+)\), regarded as an algebra with all idempotent polymorphisms as basic operations. Fix a Mal'tsev operation \(m\), so \(m(x,y,y)=m(y,y,x)=x\). The algebra and its subalgebras and quotients have a common signature. Congruences permute, their lattice is modular, and the commutator is join distributive and bounded by intersection \cite{fm}.
+
+The named template is a core with a weak near-unanimity polymorphism, since its finite idempotent algebra has a Mal'tsev term and hence is Taylor. Theorem~1 of \cite{spec} therefore decides its CSP using the characteristics in \(S(B^+)\), a subset of the primes at most \(d\). Finite-domain polymorphism--invariance duality gives pp definitions of the fixed nonempty invariant relations on representatives needed below. A false relation can be tested directly. An interpreted instance may contain many copies of the same fixed gadget. We give each occurrence private internal variables. Feasibility with boundedly many explicit pins yields the \emph{true projection}: a tuple is admitted just when it extends to a solution of the whole instance. In particular, zero counts and false nullary constraints can be detected first.
+
+Why keep the witnesses? The endpoint projection of a chain of ternary equations with private partial sums can be even parity on arbitrarily many bits. Every proper projection is full. A bounded-arity presentation of the original system remains available even when the visible relation has no bounded-arity presentation on its own coordinates.
+
+\begin{lemma}[Projected affine observations]\label{lem:observe}
+Let \(P\ne\varnothing\) be the solutions of an instance of bounded primitive arity on a fixed finite catalogue of sorts with common coordinatewise Mal'tsev operation \(m\). Suppose its true projections of each fixed width are available, for example through a pinned support oracle. At coordinate \(x\) let \(f_x\) be a specified map to a fixed-dimensional elementary \(p\)-space satisfying the heap identity
+\(f_x(m(a,b,c))=f_x(a)-f_x(b)+f_x(c)\) on its true sort. Then the dimension of the affine image \(f(P)\) is a difference of two definable ranks over \(\F_p\). The required moment theorem has output width one. Several observations at one coordinate may be combined in a vector; unobserved witnesses have zero output.
+\end{lemma}
+\begin{proof}
+For each context \(U\) through a fixed width \(k\), introduce a field-valued table \(\ell_U\) on \(\pr_U P\). For \(U\subset V\) impose the marginal equations
+\[
+ \ell_U(a)=\sum_{\substack{b\in\pr_V P\\ b|_U=a}}\ell_V(b),
+ \qquad \ell_\varnothing(())=0 .
+\]
+Let \(C\) be the equation matrix and \(O\ell\) the vector with coordinates
+\(\sum_b f_x(b)\ell_{\{x\}}(b)\). To interpret unordered contexts, use all ordered presentations of distinct variables, equate tables on permutations, and for each fixed presentation of \(V\) sum its distinct value assignments once. Repeating an equation or a rank index is harmless. Repeating its summands can annihilate it in characteristic \(p\).
+
+Here is why compatible tables represent these observations. On the actual finite set \(P\) use the monoid of translations \(T_{ab}(u)=m(u,a,b)\), for \(a,b\in P\). Take an idempotent power \(e\) of a minimum-image word and put \(E=eP\). Each generator shifts \(f\) by a constant vector. Idempotence forces the shift of \(e\) to vanish. Fix \(v\in E\). For \(q\in P\), the map \(eT_{vq}e\) permutes \(E\) by minimality. Its coordinate permutation on \(E_x\) depends only on \(q_x\) and sends \(v_x\) to \(e_x(q_x)\). On \(\prod_x\operatorname{Sym}(E_x)\) take the group instance \(H\) imposing the setwise stabilizer of \(\pr_U E\) on each primitive scope \(U\). The permutation tuple just constructed belongs to \(H\). Conversely each \(g\in H\) sends \(v\) to an assignment satisfying every primitive, since \(g(v)|_U\in\pr_U E\). This use of all primitive scopes explains the bounded-presentation hypothesis.
+
+Push the local tables forward under the coordinate permutation-label maps by summing over preimages. Marginalization commutes with these maps, and each true tuple has a global extension \(q\), so the pushed tables have true support in \(H\). Take \(k\) from the finite-group moment theorem for this finite symmetric-group catalogue, the primitive arity, \(p\) and output width one \cite[Theorem~1.2(1)]{mom}. One global field-valued measure has all the indicated unary marginals, including their common mass zero. Evaluation at \(v\) sends it into \(P\) with precisely the original \(f_x\)-expectations, since \(f(e(q))=f(q)\). Those expectations belong to the direction space of the affine set \(f(P)\). Conversely differences of two actual point masses give every direction. Thus
+\begin{equation}\label{eq:rank}
+ \dim f(P)=\dim O(\ker C)=
+ \rk_p\begin{pmatrix}C\\ O\end{pmatrix}-\rk_p C .
+\end{equation}
+The choices of \(e,v,H\) justify the width; the formula constructs its matrices on the presented instance. The group theorem uses bounded-scope ideal membership for satisfiable \(p\)-group coset systems at fixed degree and arity \cite[Theorem~2.4(1)]{goel}.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\section{Decomposing one congruence fibre}\label{sec:fibre}
+Let \(S\) be the original nonempty solution relation and \(\pi:S\twoheadrightarrow T\) a surjective observation with \(T\le_{\rm sd}\prod_x D_x\); the subscript means that each coordinate projection is onto. Each \(D_x\) is a quotient of a true unary subalgebra, and its observation reads one original coordinate. Consider simultaneously an abelian atom \(\mu_x\) (a minimal nonzero congruence with \([\mu_x,\mu_x]=0\)) at selected coordinates, and equality at the others. Write \(\lambda\) for agreement in every quotient \(D_x/\mu_x\) and \(Q=T/\lambda\) for the actual parent image. We will calculate the cardinality of each fibre without giving the parent tuple to a formula.
+
+For congruences of an algebra the term condition \(C(\alpha,\beta;\delta)\) says that for every polynomial \(t(\mathbf x,\mathbf y)\), \(\mathbf a\equiv_\alpha\mathbf a'\), and \(\mathbf b\equiv_\beta\mathbf b'\) componentwise,
+\[
+ t(\mathbf a,\mathbf b)\equiv_\delta t(\mathbf a,\mathbf b')
+ \quad\Longrightarrow\quad
+ t(\mathbf a',\mathbf b)\equiv_\delta t(\mathbf a',\mathbf b').
+\]
+This condition is equivalent here to \([\alpha,\beta]\le\delta\). Write \((\delta:\beta)\) for the largest \(\alpha\) with this property. A position \(x\) is \emph{active} if there are \(s,t\in S\) with
+\[
+ \bigwedge_y\pi(s)_y\equiv_{\mu_y}\pi(t)_y,\qquad
+ \pi(s)_x\ne\pi(t)_x .
+\]
+Use two copies of the original instance with \emph{all} the displayed agreements and a finite disjunction of locally pinned unequal pairs. For instance, forgetting one variable of a ternary parity plane gives no motion there, although its binary projections coincide with those of the whole cube.
+
+For active \(x\) define \(\zeta_x=(0:\mu_x)\) on \(D_x\) and \(L_x=\pr_x^{-1}\zeta_x\) on \(T\). The equivalence on original solutions is \((\pr_x\pi)^{-1}\zeta_x\); surjectivity makes equality of these pullbacks equivalent to equality on \(T\). Group the active coordinates by equality of \(L_x\). Here a true binary table suffices: for every two rows \((a,b),(a',b')\in\pr_{xy}T\), test whether \(a\equiv_{\zeta_x}a'\) if and only if \(b\equiv_{\zeta_y}b'\). These rows may be extended independently. The test says precisely that the two sets of coarse labels are in bijection on \(T\). Since \(\mu_x\le\zeta_x\), a single coarse label in group \(J\) defines a common label \(c_J(q)\) on the parent \(q\).
+
+\begin{lemma}[Separation]\label{lem:sep}
+Inside each \(\lambda\)-class, its projection on the active coordinates is the direct product of its projections on the groups \(J\). The cardinality of the \(J\)-projection depends only on \(c_J(q)\).
+\end{lemma}
+\begin{proof}
+Let \(\eta_x=\ker\pr_x\) and \(\delta_x=\lambda\wedge\eta_x\). For active \(x\) the interval
+\([\delta_x,\lambda]\) transposes to \([\eta_x,\eta_x\vee\lambda]\), which induces \([0,\mu_x]\) in \(D_x\): permutability identifies the image of \(\lambda\) with \((\lambda\vee\eta_x)/\eta_x\), and activity and minimality identify that image with \(\mu_x\). Thus \(\delta_x\) is a coatom below \(\lambda\). For any three congruences \(a,b,d'\),
+\[
+ [d',a\vee b]\le a\quad\Longleftrightarrow\quad [d',b]\le a\wedge b
+\]
+by join distributivity and the meet bound. Hence relative centralizers agree across the transposition. The quotient law for the commutator gives \((\delta_x:\lambda)=L_x\); on the lifted interval the kernel \(\eta_x\) is adjoined before taking the quotient \cite[Ch.~4]{fm}.
+
+For a set \(U\) of active positions put \(h_U=\bigwedge_{x\in U}\delta_x\), with \(h_\varnothing=\lambda\). Meet successively with the coatoms in \(U\). At each strict step the previous meet joins with the new coatom to \(\lambda\), so the step transposes to the corresponding coatom interval. The result is a saturated chain in \([h_U,\lambda]\). In a finite modular lattice two maximal chains in one interval have projectively matching factors, up to permutation. Indeed, distinct penultimate coatoms meet in a common lower cover, and the two opposite links transpose; induction below the coatoms compares the remaining links. Thus every top coatom interval above \(h_U\) has centralizer in the list \(\{L_x:x\in U\}\). If \(h_J\vee h_{\bar J}<\lambda\), a coatom above this join would have its centralizer in both disjoint lists. Therefore the join is \(\lambda\). A join of permuting congruences is their relational composite. We can splice \(J\) from one tuple and its complement from another in the same fibre. Inactive coordinates are fixed in the fibre. Iteration proves the product assertion.
+
+To compute its factors, fix a label \(c\) at one member of \(J\). In the slice \(T_c\) the binary bijections determine one \(\zeta_y\)-class at every \(y\in J\). On that class \(D'\), the congruence \(\nu=\mu_y|_{D'}\) is central, by the restriction of \(C(\zeta_y,\mu_y;0)\). The class is a subalgebra by idempotence. Several \(\nu\)-blocks may survive. Choose a reference origin \(o\) and an origin \(o_i\) in each block \(i\), with \(o_{[o]}=o\). The coherent coordinate and its inverse are
+\[
+ z_i(u)=m(o,o_i,u)\in V=[o]_\nu,\qquad z_i^{-1}(w)=m(o_i,o,w).
+\]
+With origin \(o\), addition in \(V\) is \(m(v,o,w)\). To see the transport, the central term-matrix identity for rows \((a,b),(a',b')\) with a \(\nu\)-column change is \(b'=m(a',a,b)\). Apply the term condition to the entrywise \(m\) of the given matrix, the repeated top row, and the constant \(b\): the top entries become equal. For \(u\equiv_\nu v\) write \(D_{uv}(x)=m(x,u,v)\). Applying the identity in each slot gives
+\[
+ \begin{aligned}
+ m(x,y,D_{uv}y)&=D_{uv}x,\\
+ m(D_{uv}x,y,z)=m(x,y,D_{uv}z)&=D_{uv}m(x,y,z),\\
+ m(x,D_{uv}y,z)&=D_{vu}m(x,y,z).
+ \end{aligned}
+\]
+These identities give mutually inverse charts. Moving translations through the two outside slots gives associativity and commutativity on \(V\) (see also \cite[Sec.~5]{spec}). In the charts the lower coordinate of \(m\) is
+\(u-v+w+\tau(i,j,k)\), where \(\tau\) is the coordinate of \(m(o_i,o_j,o_k)\), with \(\tau(i,j,j)=0\). In particular, for three pairs whose entries agree in their respective block indices, the two cocycle terms cancel.
+
+On parallel pairs in \(T_c\) record these displacements on \(J\). Their image \(K_{J,c}\) contains zero and is closed under the abelian heap, hence is a subgroup. For any \(w\in T_c\), the tuple \(m(w,s,t)\) lies over the parent of \(w\) and translates its \(J\)-coordinates by the displacement of \((s,t)\). Conversely any two \(J\)-projections in that fibre have lifts giving their displacement. Thus the projection of each such fibre is a torsor for \(K_{J,c}\), of order \(k_J(c)=|K_{J,c}|\).
+\end{proof}
+
+The choice of transport can affect the computed rank. In \(C_3\rtimes C_4\) let the top generator act by inversion. For the \(C_3\)-atom its centralizer has top values \(0,2\) in the identity slice. Use the additive coordinate at top zero and its negative at top two. The parallel pairs
+\[
+ ((0,0),(1,0)),\quad ((0,0),(0,0)),\quad ((0,2),(0,2))
+\]
+then have differences \(1,0,0\), whereas their coordinatewise heap has difference \(-1\). The displayed coherent transport gives \(1\) on the output. A pin identifies a centralizer class; all block coordinates within it must use the same displacement group.
+
+\paragraph{The characteristic and the rank instance.}
+Each nontrivial block of an abelian atom has exponent the same prime \(p\) \cite[Theorem~3.9]{will}. Indeed, on fixed blocks the operations preserve their heaps. After origins are chosen they act affinely, so differences killed by \(p\) define a compatible equivalence below the atom. If \(p\) divides a block size this equivalence is nonzero and hence equals the atom. Dimensions may differ across centralizer classes. If different positions use different primes, integer multiples projecting to their primary parts preserve the subgroup \(K_{J,c}\) by the Chinese remainder theorem. Consequently
+\begin{equation}\label{eq:order}
+                 k_J(c)=\prod_p p^{\dim_{\F_p}\pr_p K_{J,c}} .
+\end{equation}
+Each needed prime belongs to \(S(B^+)\). Indeed a nonzero block in a quotient of a unary subalgebra has an invariant parallelogram relation. Pull it back to representatives. Choose \(e\ne0\) in the elementary block, representatives of \(be\) as named constants, and an origin. The relations \(X+Y-Z=be\) then have pp pullbacks. A linear functional taking \(e\) to one followed on the input by the quotient map gives a homomorphism to \(L_p\); the chosen representatives give a homomorphism back. Neither a definable basis nor a pp predicate for the chosen line is required \cite[Lemma~2.1]{spec}.
+
+For the rank calculation, put a variable \((s_v,t_v)\in B^2\) at each \emph{original} position \(v\). Give it both copies of each original primitive as \(R\times R\) on its original scope with repetitions retained. For every current observation \(g\) at \(v\) restrict the pair by \(g(s_v)\equiv_\mu g(t_v)\), using equality for an unchanged sort. Impose the marked \(\zeta\)-label at one parameter presentation. The diagonal of an actual lift of this label makes the pair instance satisfiable. Its image is the parallel-pair relation on \(T_c\), because any two indicated image tuples lift separately and all imposed conditions concern their observations. The pair relations, label domains and link pullbacks are invariant on the original sorts; for support tests unpack them into two original copies, fixed pp gadgets and point pins on the bounded context. The primitive arity stays fixed. Polynomially many agreements require only one interpreted decision instance per query. Apply Lemma~\ref{lem:observe} in each needed characteristic to the displacement coordinates in \(J\), with zero elsewhere. This gives \(k_J(c)\) on a single local label.
+
+\paragraph{A coupled ternary projection.}
+On the group heap of \(G=C_3\rtimes C_2\), write elements as \((u,a)\) with data \(u\in\F_3\) and sign \(a\in\F_2\), where the nonzero sign acts by inversion. In \(G^5\) take tuples with sign vector \((a,a,a,b,a+b)\) and impose \(u_3=u_1+u_2\). These tuples form a subgroup: the first three sites have a common sign, so multiplication applies the same scalar to all three entries of the second operand. Forget the data at all five sites. The three different sign-agreement kernels on the four parents yield groups \(\{1,2,3\},\{4\},\{5\}\). At a fixed parent the first group's projection has order nine, although all its binary projections are full. The other two projections have order three each. Thus every parent has \(9\cdot3\cdot3=81\) children, including parents whose fourth and fifth signs agree. Agreement at a particular parent does not identify the two kernels on the entire relation.
+
+\section{Eliminating weighted coordinates}\label{sec:induction}
+At each stage the quantity to preserve is
+\begin{equation}\label{eq:partition}
+                       Z(T,w)=\sum_{t\in T}\prod_x w_x(t_x).
+\end{equation}
+The induction hypotheses are as follows. The map \(S\twoheadrightarrow T\) is given by unary observations, each sort is isomorphic to a quotient of an original unary support, and its positive rational weight is a table on that sort. The \emph{entire collection} of weights is jointly admissible with the original relations. This means that every finite gadget built from these weighted functions and the original indicators by identification, product and summation has block-rank-one matrices on two sets of exposed variables. Initially \(T=S\) and the weights are one. Strong balance gives admissibility by exposing the two variable sets of a conjunction and counting its internal assignments.
+
+\subsection{Which weights can be split?}
+Private substitution adjoins the value of any sum-product gadget while preserving joint admissibility. For an available \(g\) we can also adjoin its positive-support indicator or its reciprocal on that support, zero elsewhere. Replace its proposed uses in any test gadget by \(g^k\) for \(k=1,2,\ldots\). The support of the result is independent of \(k\). Each two-by-two minor in a support block is a finite sum \(\sum_a c_a a^k\) over distinct positive rational bases. The Vandermonde matrix for positive nodes with powers beginning at one is invertible. Thus all \(c_a\) vanish, and evaluation at \(k=0,-1\) on the retained bases gives the required minors. Iterating this argument establishes joint closure. It applies semantically to each finite gadget, even when the particular gadget in an identity depends on the input.
+
+On representatives we have pp pullbacks of compatible fixed sorts, quotient kernels, and isomorphism graphs. An internal variable of a quotient sort is counted once by multiplying its representative weight by \(1/|[a]|\) for that summed variable; class size is a unary sum gadget. Exposed representatives repeat matrix rows or columns. Taking supports removes the multiplicity of any existential witnesses. These facts extend the admissibility calculus to our interpreted sorts.
+
+On a block of an abelian atom fix an origin. Every operation restricts to an affine operation on this block and fixes the origin diagonally. It therefore respects the graph of addition. The positive gadget matrix \(w(a+b)\) has rank one and all its rows have equal sum. The rows coincide, so \(w\) is constant on the block. Such weights descend to the quotient, expressed jointly as their block sum divided by the block cardinality. They also descend to any join of congruences on whose classes they are constant.
+
+Define \(w_\rho(a)=\sum_{b\equiv_\rho a} w(b)\). Expose two class labels for congruences \(\rho,\sigma\) and sum \(w\) on the common representative. Within a particular join block, permutability makes every row class meet every column class; their intersection is a single meet class. The resulting positive rank-one matrix has each cell equal to its row mass times its column mass \emph{divided by the mass of this join block}. Thus
+\begin{equation}\label{eq:mass}
+ w_{\rho\wedge\sigma}(a)=
+ \frac{w_\rho(a)w_\sigma(a)}{w_{\rho\vee\sigma}(a)}.
+\end{equation}
+Arbitrary weights can violate this identity even on a proper subdirect product. Give left labels \((h,i)\) and right labels \((h,j)\) with \(h,i,j\in\{0,1\}\); exactly eight cells are present. Give weight two to \((0,1,1)\) and one to all others. In the \(h=0\) block the matrix has rows \((1,1),(1,2)\). Reconstruction gives \(2\cdot2/5=4/5\) for its first cell, which has weight one. Its determinant witnesses the failure of joint admissibility.
+
+\subsection{Three batches at the maximum sort size}
+Fix the current maximum \(d_0>1\). All weights on unaffected positions pass to the next batch.
+
+\paragraph{Several atoms.}
+If a maximum sort has at least two abelian atoms, replace it by the quotients by all its abelian atoms with weight one, together with the quotient by their join carrying the old descended weight. Distinct atoms meet at zero, so the list observes the old value injectively. If the sort has exactly one abelian atom, reserve it for the next batch.
+
+If all the atoms \(\rho_1,\ldots,\rho_k\) are nonabelian and \(k\ge2\), include one quotient by \(\rho_U=\bigvee_{i\in U}\rho_i\) for every nonempty \(U\subseteq[k]\). Give it the weight \(w_{\rho_U}^{(-1)^{|U|+1}}\). A nonabelian atom \(\rho\) is join-prime: if \(\rho\le b\vee c\), then \(\rho=[\rho,\rho]\le[\rho,b]\vee[\rho,c]\), and each summand is at most the corresponding meet. Hence \(\rho_i\wedge\rho_U=0\) for \(i\notin U\). Iterating \eqref{eq:mass} gives
+\[
+ w_{\rho_U}(a)=w(a)\prod_{i\in U}\frac{w_{\rho_i}(a)}{w(a)} .
+\]
+In the alternating product over nonempty \(U\), the base has exponent one and each ratio has exponent zero. Thus every old summand is preserved; singleton subsets again distinguish values. All these functions are jointly admissible, and using all subsets defines the replacement under any permutation of atoms.
+
+\paragraph{An abelian atom.}
+Apply Lemma~\ref{lem:sep} at the reserved positions. Keep the actual parent image with the descended weights \(\bar w_x\). For each group \(J\) adjoin its coarse label as one redundant coordinate, weighted by \(k_J(c)\). Its sort is smaller since \(\zeta_x\ge\mu_x>0\). Counting lifts inside each fibre gives
+\[
+ Z(T,w)=\sum_{q\in Q}\prod_x\bar w_x(q_x)\prod_J k_J(c_J(q)).
+\]
+Inactive positions require no correction. To prove admissibility of the new function fix \(J\) and expose \(c\). With \(T_c\) the indicated slice,
+\begin{equation}\label{eq:ratio}
+ k_J(c)=
+ \frac{|\{(s,t)\in T_c^2:s\mathrel\lambda t,\ s_y=t_y\text{ for }y\notin J\}|}
+      {|T_c|}.
+\end{equation}
+For each \(s\) the splicing lemma allows exactly \(k_J(c)\) partners. Both counts are gadgets using the \emph{indicator} of the true image, obtained by existential projection of \(S\) and passage to positive support. Each interpreted tuple counts once, irrespective of the number of representatives or original lifts. The denominator is positive by subdirectness. Closure under reciprocal and product proves joint admissibility. Equation~\eqref{eq:ratio} justifies the weight; the bounded-arity rank instance evaluates it.
+
+\paragraph{A nonabelian monolith.}
+Each remaining maximum sort has a unique atom \(\mu\), its monolith, and \([\mu,\mu]=\mu\). We use the following finite-product argument \cite[Lemma~6.1]{mom}. If \(f:U\twoheadrightarrow D\) is a surjection from a nonempty subdirect product to a sort with nonabelian monolith, \(f\) factors through a single coordinate. Indeed, write \(\kappa=\ker f\) and \(\eta_i\) for the coordinate kernels. If no \(\eta_i\le\kappa\), every \((\eta_i\vee\kappa)/\kappa\) contains \(\mu\); their iterated binary commutator still contains \(\mu\). The quotient law and join distributivity identify it with the image, after adjoining \(\kappa\), of the iterated commutator of the \(\eta_i\). Terms involving \(\kappa\) are absorbed by \(\kappa\). The remaining bracket is at most \(\bigwedge_i\eta_i=0\), a contradiction. The one-factor assertion is immediate.
+
+Group maximum coordinates by equality of their projection kernels on \(T\); equivalently their true binary table is the graph of a bijection. It is an algebra isomorphism. On the product with such duplicates folded, the pairs of values realized by two tuples equal off \(x\) form a reflexive compatible relation on \(D_x\), hence a congruence by the Mal'tsev identities. A fibre off \(x\) is a whole class of this congruence: transport a witnessing pair \(v,w\) to a tuple \(u\) with \(u_x=v_x\) using \(m(u,v,w)\). If the congruence were zero, projection off \(x\) would carry a surjective homomorphic function to \(D_x\). The factorization just proved would give a surjection from another coordinate. By maximality this would be a bijection already folded. With only one nonconstant coordinate, subdirectness supplies the whole fibre directly. Thus the fork congruence contains \(\mu\). Each folded maximum position can vary independently in its monolith block, by changing one coordinate at a time.
+
+For an anchor \(x\) in a folded class \(C\), let \(\phi_{xy}\) be the bijection read from the binary table, with \(\phi_{xx}\) the identity. On the observed monolith block \(b\) use the weight
+\[
+              w'_C(b)=\sum_{a\in b}\prod_{y\in C}w_y(\phi_{xy}(a)).
+\]
+Changing anchor reindexes the sum. Each old \emph{abstract position} occurs exactly once in this product, including when a previous fold gave it many presentations. A linked fine value is chosen just once for the whole class. Independent saturation proves preservation of \eqref{eq:partition}. Finite sum, product and the isomorphism graphs prove joint admissibility. Quotienting by the monolith strictly decreases the sort size.
+
+\subsection{Uniformity of the elimination}
+Store presentations \((v,t)\) of current positions with \(v\) an original variable and \(t\) a finite tag. An equivalence relation identifies presentations and the true value bijections transport their charts. A split extends the tag by an atom or subset, matching congruences across charts by those bijections. A fold unites presentations. An extra coarse label for \(J\) uses the presentations of its members, with their maps composed with the centralizer quotient. Bounded pins pull back to the original variables. A query for a group and label uses an arbitrary free parameter presenting that group; all presentations give the same value after transport. On the pair sort, duplicate output charts of a position are related by displacement-group isomorphisms, since the bijections preserve \(m\) and the chart transports. Recording them all embeds the same vector image. This duplication is legitimate for dimension, whereas each marginal sum in Lemma~\ref{lem:observe} must still range over distinct assignments.
+
+One pass through the three batches removes every position of the current maximum size. There are at most \(3(d-1)\) batches, with \(O_B(n)\) presentations throughout, since each batch introduces at most a fixed number of tags per old tag. The finite catalogue of local algebras, congruences, charts and moment widths depends only on \(B\). If the reduced numerators and denominators have at most \(L\) bits, a product at a fold has \(O_B((n+1)L)\) bits in each part, and so does a sum over a block of bounded size, even with a product denominator. The rank factors have the form \(p^r\), \(r=O_B(n)\). At each weight update these bounds grow by only a polynomial factor through a constant number of batches.
+
+For a product over abstract positions, compute the same reduced rational at every presentation of each position. For each class size \(j\), multiply the positive numerators and denominators over presentations of size-\(j\) classes and take exact integer \(j\)-th roots separately. Multiply the roots over \(j\). The unordered multiset of binary integers can be sorted onto the number sort by counting, for each value, the number smaller and the multiplicity. Products and exact roots of polynomial-bit integers then use ordered polynomial time. This procedure applies first to the old positions inside a fold, and again to products over the new components. It requires no order on the original universe.
+
+Eventually all sorts are singletons, and the one realizable abstract tuple contributes its weight, equal to \(N_B(I)\). Its reduced denominator is one. This proves the upper bound in Theorem~\ref{th:main}. It also computes a common refinement count: for a specified realizable \(\beta\)-tuple \(\tau\) and an affine cover \(\alpha\prec\beta\), run the induction with unit weights on the restricted solutions \(S_\tau\) and on their actual image modulo \(\alpha\). By Bulatov's uniformity theorem \cite[Prop.~4.1]{bul}, their cardinality ratio is the number of completions of \emph{each} realizable \(\alpha\)-refinement. No such refinement has to be specified.
+
+
+\section{The two necessary conditions}\label{sec:lower}
+A solution count both recovers pins and detects correlations in positive matrices. We give the reductions because polynomial-time Turing reducibility on ordered encodings alone would not establish the claimed logical lower bound.
+
+\subsection{Pins and existential witnesses}
+Glue a distinguished copy of \(B\) to \(I\) and identify every pinned vertex with the prescribed copy vertex. For \(U\subseteq\binom B2\) let \(I_U\) additionally identify the pairs in \(U\), taking equivalence closure. Inclusion--exclusion gives
+\[
+ \sum_U(-1)^{|U|}N_B(I_U)=|\operatorname{Aut}(B)|\,N_{B^+}(I).
+\]
+On the left only maps injective on the copy survive. Their restrictions are bijective endomorphisms, hence automorphisms by finiteness of every basic relation. Composition with the inverse gives the pinned maps. Incompatible pins leave no survivor. Retain isolated vertices, including unpinned ones, with their full choices. A true source nullary relation must be true in the target. Empty and singleton targets obey the conventions of Theorem~\ref{th:main} and have empty spectra. Positivity after pinning decides \(\CSP(B^+)\), hence also the decision problem of every pp-constructed \(L_p\) by an interpretation. On such an input, solvability requires characteristic \(p\) by the separation and ternarization recalled below.
+
+The pp counting reduction is due to Bulatov and Dalmau \cite{bd}; see also Theorem~22 in the preprint of Dyer and Richerby \cite{dr}. Here is its order-free implementation. Suppose a fixed pp relation occurs \(h\) times and has at most \(K\ge1\) witnesses for any tuple. For a fixed assignment to the visible variables write \(w\) for the product of its witness counts. Replace each occurrence by \(k\) private copies of its witnesses sharing its visible entries. The resulting multiplicity is \(w^k\). Equality is enforced by identification. Enumerate and deduplicate the \emph{integer} products \(\prod_{j=1}^K j^{a_j}\), \(0\le a_j\le h\). For the \(T\le(h+1)^K\) distinct positive nodes the queries \(k=1,\ldots,T\) return the moments \(\sum_w N_w w^k\), with \(N_w\) the histogram of assignments. The cardinal polynomial
+\[
+                 \frac Xw\prod_{v\ne w}\frac{X-v}{w-v}
+\]
+isolates \(N_w\) and vanishes at zero. Sum the recovered positive cells to count valid assignments once. For \(h=0\) the only node is one. For a fixed number of factor types the tensor products of these polynomials recover the joint histogram for all positive products. A zero in any required factor contributes to no query.
+
+Enumeration uses ordered numeric tuples. Nodes are at most \((K!)^h\), and powers, products of differences and common denominators have polynomial bit length, even if all denominators on the fixed-dimensional grid are multiplied. The replicated instances have polynomially many variables and therefore polynomial-bit answers. Ordered exact rational arithmetic implements the inversion. This proves closure in every fixed prime fragment, including when pins and repetitions are nested.
+
+\subsection{A positive component and a face test}
+Suppose \(B\) fails strong balance. Fix a witnessing pp relation with counting matrix \(M\). A failed support component has rank at least two, since a connected nonzero nonnegative rank-one component is a positive rectangle. The partition function for \(M\) on a bipartite multigraph is available: use a fixed tuple of variables per vertex and fresh counted variables per edge, and remove pp witnesses as above. Pinned states are pinned coordinate tuples.
+
+Set \(C=(MM^{\mathsf T})^\ell\) for a fixed \(\ell\) at least one and at least the number of row states. Let \(J\) be the row set of the chosen component. Its row-intersection graph is connected and each row has a loop, so walks can be padded to length \(\ell\). Consequently \(C\) is positive on \(J^2\) and zero from \(J\) to its complement. The Gram block has the row-block rank of \(M\); its positive eigenvalues remain positive on powering. Other components stay separate, zero rows stay zero, and zero columns contribute nothing. A \(C\)-edge is realized by an alternating path of \(2\ell\) \(M\)-edges, with private internal vertices of the designated sorts. Multiple paths may share endpoints.
+
+Fix \(j_0\in J\). For \(i\in J\) normalize the log row as \(v_i=(\log C_{ij}-\log C_{ij_0})_{j\in J}\). Rank at least two gives distinct vectors. Choose an exposed edge \(F\) of their convex hull, taking the entire segment in dimension one. Let \(a,a'\) be endpoint states, \(I_F=\{i:v_i\in F\}\), and \(h=v_{a'}-v_a\). All states on the face are kept, including interior points and scaled copies. Write \(v_i=v_a+s_i h\) on \(F\), \(0\le s_i\le1\), and choose \(b\) minimizing \(h_j\). Since \(h_{j_0}=0\) and \(h\ne0\), the direction is nonconstant. We obtain
+\begin{equation}\label{eq:cross}
+ \frac{C_{ij}C_{ab}}{C_{ib}C_{aj}}=\exp(s_i(h_j-h_b))\ge1
+       \qquad(i\in I_F,\ j\in J).
+\end{equation}
+The choice of face and all comparisons involving real logarithms fix finite data at the template. The input tests below use integers.
+
+For a graph with sides \(L,R\), recover the joint histogram of
+\[
+ \begin{aligned}
+ r_j&=\prod_{x\in L}C_{\sigma(x),j} \quad(j\in J),&
+ c&=\prod_{y\in R}C_{a,\sigma(y)},\\
+ u&=\prod_{xy\in E}C_{\sigma(x),\sigma(y)},&
+ v&=\prod_{xy\in E}C_{\sigma(x),b},\qquad
+ w=\prod_{xy\in E}C_{a,\sigma(y)} .
+ \end{aligned}
+\]
+For each product use edges to the specified pinned states or the actual endpoints, and repeat them according to its own moment exponent. Positive \(r_j,c\) force every spin into \(J\), including at isolated vertices. Accept a cell only if some integers \(n_i\ge0\), \(i\in I_F\), sum to \(|L|\) and satisfy
+\[
+             r_j=\prod_{i\in I_F} C_{ij}^{n_i}\quad\text{for every }j\in J,
+             \qquad\text{including }j=j_0 .
+\]
+For \(|L|>0\), subtracting the base-column logarithm shows that the average of the actual \(v_{\sigma(x)}\) equals \(\sum_i n_i v_i/|L|\in F\). An exposing functional forces each summand onto the face. If the whole hull is the edge this conclusion is automatic. Conversely, use the \emph{actual state histogram} \(n_i=|\{x\in L:\sigma(x)=i\}|\): it reproduces even the raw base-column product, whatever the scales of proportional rows. The test is existential; sum each accepted histogram cell just once. For an empty left side all \(n_i=0\) and all \(r_j=1\).
+
+Now retain the cells with \(u C_{ab}^{|E|}=vw\). By \eqref{eq:cross} this tests equality on every edge, also for an empty edge set. Call a left state occupied if \(s_i>0\), a right state occupied if \(h_j>h_b\). Equality prohibits precisely two occupied endpoints. Both statuses on each side occur. If their numbers of decorations are \(A_0,A_1,B_0,B_1\), the retained sum is
+\[
+ A_0^{|L|}B_0^{|R|}P_G(A_1/A_0,B_1/B_0),\qquad
+ P_G(X,Y)=\sum_{U\ {\rm independent}}X^{|U\cap L|}Y^{|U\cap R|}.
+\]
+Replace every left vertex by \(k\) independent twins and every right vertex by \(l\), with all links above an old edge. A nonempty selected twin set has total activity \((1+X)^k-1\) or \((1+Y)^l-1\). Divide by the prefactor for the \emph{new} side sizes. Ordinary bivariate interpolation at \(1\le k\le|L|+1,\ 1\le l\le|R|+1\) gives \(P_G(1,1)\). Nodes are distinct on each axis; a missing side gives one node. All graphs and bit lengths are polynomial for fixed \(B\). Bulatov and Grohe established the ordinary partition-function dichotomy \cite{bg}; the exposed-face test above supplies the needed logical restriction without arbitrary unary lists.
+
+\subsection{Two integer digits and a characteristic obstruction}
+Given a simple \(n\)-vertex graph, form its bipartite incidence graph with \(n+1\) twins of each edge vertex. After choosing a set of original vertices, twins are available precisely for edges induced by its complement \(U\). Hence the count is \(\sum_{U\subseteq V}(2^{n+1})^{|E(U)|}\). Its residue modulo \(2^{n+1}\) counts independent sets in the original graph, also when \(n=0\), since at most \(2^n\) terms contribute to the constant digit. Represent an unordered edge by its two endpoint orders modulo swap.
+
+In a separate operation on an \(N\)-vertex graph, use \(N+1\) independent twins per vertex. Its count is \(\sum_j i_j t^j\), where \(i_j\) counts independent sets of size \(j\) and \(t=2^{N+1}-1\). For \(N\ge1\), each \(i_j\le 2^N<t\); extract \(\lfloor Z/t^j\rfloor\bmod t\). For \(N=0\) the empty set is the only independent set. Thus a formula for \(N_B\) could decide existence of an independent set of a prescribed size.
+
+Choose a prime \(p\) absent from the finite syntax of that formula, even if \(\Omega\) is infinite. For a ternary inhomogeneous \(p\)-system, interpret one vertex per equation occurrence and satisfying assignment to its \emph{distinct} variables, respecting repeated arguments. Join different alternatives of the same equation and alternatives disagreeing on an overlap. An independent set of size the number of equations gives one compatible alternative per row and glues to a solution; unused variables extend freely. A row with no alternatives cannot be covered; no equations require only the empty set. A size exceeding the vertex count is rejected. This uses only finitely many field tags for the chosen \(p\).
+
+Grädel and Pakusa's journal Theorem~3.3 \cite{gp} separates the characteristic-\(p\) CFI parameter from the other rank characteristics. The first-order ternarization in \cite[Lemma~4.1]{dense} maps their ordered-\emph{base} CFI family, without parameters, to unordered instances of cosets through arity three. Fixed cosets there are fixed systems of signed rows with constant-size gadgets. Thus deciding \(L_p\) without \(p\) contradicts that separation. This argument requires no ordering of the variables of an arbitrary long equation. Pullback through the preceding interpretations introduces no characteristic, and the contradiction excludes every unbalanced target. Together with pinning, the upper bound and binary search, this completes the proof of Theorem~\ref{th:main}.
+
+\section{Fibre sizes on small domains}\label{sec:examples}
+\subsection{A gated affine system and a weighted fold}
+Independent direct products illustrate the possible \emph{orders} of affine and nonabelian prime intervals. For instance, take binary-field heap and two-element discriminator factors with a common Mal'tsev operation acting as each in its factor. A selector operation taking the first input on one factor and the second on the other makes every compatible subpower split after regrouping coordinates. The affine factor then has fixed dimension over every reading of the other factor. The following example exhibits genuine variation.
+
+Use values \(\{*,0,1\}\) with label blocks \(\{*\}\) and \(\{0,1\}\). Include label equality and opposition and the ternary relation \(\{(*,*,*)\}\cup\{(x,y,z)\in\F_2^3:x+y+z=0\}\). A component of label constraints has at most two readings. Each reading fixes the singleton sites and gives an affine system on the active sites, also after projection. In a pp balance matrix, a component meeting both exposed sides has its reading fixed by either side; each nonempty fibre of the resulting affine projection has the same size within that reading, and its support is rectangular by the heap law. Components meeting just one side supply one-sided factors. This remains true under literal equalities and pins and proves strong balance. A Mal'tsev polymorphism is XOR on three active arguments; otherwise it returns the third argument if the first two labels agree, and the first argument if they differ. On fixed label patterns any polymorphism with active output preserves the parity plane on the active inputs, hence is linear there. The label congruence is therefore an abelian atom. Its centralizer is itself: the polynomial \(m(X,0,Y)\) agrees at \(Y=0,1\) when \(X=*\) and disagrees when \(X=0\).
+
+Put the gated ternary row on sites \(1,2,3\), oppose the labels at \(3,4\), and equate those at \(5,6\). The centralizer kernels give groups \(J=\{1,2,3,4\}\) and \(K=\{5,6\}\). When the first site of \(J\) is inactive there are two choices at site 4; when active the plane on the triple has four points and site 4 is fixed. The orders for \(K\) are one and four. Thus the four parent fibres have sizes \(2,8,4,16\). If one now imposes opposition between the two anchor labels, only two readings survive. The weighted fold counts \(2\cdot4+4\cdot1=12\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ box/.style={draw=ink,rounded corners=2pt,inner sep=5pt,align=center},
+ arr/.style={-{Stealth[length=2mm]},draw=ink,thick}]
+ \node[box] (j) at (-3.05,0) {Gated parity on \(1,2,3\)\\opposition at \(3,4\)};
+ \node[box] (k) at (3.05,0) {Label equality\\at \(5,6\)};
+ \node[box,fill=blue!4] (a) at (-3.05,-1.45) {\(J\), label at site 1\\\(w_J(0)=2,\quad w_J(1)=4\)};
+ \node[box,fill=blue!4] (b) at (3.05,-1.45) {\(K\), label at site 5\\\(w_K(0)=1,\quad w_K(1)=4\)};
+ \draw[arr] (j)--(a); \draw[arr] (k)--(b);
+ \node[box,fill=black!3] (v) at (0,-3.05) {Opposite labels \((0,1),(1,0)\)\\\(2\cdot4+4\cdot1=12\)};
+ \draw[arr] (a.south)--(v.north west); \draw[arr] (b.south)--(v.north east);
+\end{tikzpicture}
+\caption{The upper arrows record fibre orders after one local centralizer pin. The lower arrows show the subsequent nonabelian fold when opposition links the two label sorts. Here label \(0\) denotes the singleton block.}
+\label{fig:fold}
+\end{figure}
+\FloatBarrier
+
+\subsection{A hidden refinement with sixteen parents}
+Use six values \((q,r)\in\F_2\times\{0,1,2\}\). Decode the decoration as \(r\) above \(q=0\) and \(2-r\) above \(q=1\). Its label distinguishes decoded value zero from the other two. On five sites impose even parity of the five parent bits and opposition of decoded labels on the path \(1,2,3\) and edge \(4,5\). Include both orders of each opposition fact and both orders of the last two arguments in the parity fact. These symmetric primitive facts make the endpoint swap an automorphism of the input. In decoded coordinates the language is the independent product of a parity language and a two-block opposition language. In the latter each connected component permits at most two propagated readings with independent choices inside blocks, so pp projections have rank-one balance blocks as above. Matrices of product relations are Kronecker products up to row and column permutations.
+
+For each of the \(2^4=16\) parents, the path has \(2\) lifts when just the middle uses the double block and \(4\) when both ends use it. Each reading on the edge has two lifts. The total is \(16(2+4)(2+2)=384\). Even over the all-zero parent, fixed by the endpoint swap, neither edge reading is fixed. This is a count that cannot be justified by choosing one invariant refinement.
+
+There is also a direct way to recover the factors when the components are hidden. Suppose that in a realizable refinement \(q\) of a fixed parent as in \cite[Prop.~4.1]{bul}, the fibre factors over components and on each has the form \(\bigsqcup_\ell\prod_{x\in C} A_{x,\ell}(q)\), with nonempty, pairwise disjoint local sets at each site. Projection sizes on \(U\) are constant over realizable refinements: append one representative in the refinement class at every original site, project to \(U\) and these representatives, and apply the proposition. The fibre size is the desired projection size times \(\prod_x |q_x|\), itself constant by the unary case. The argument also applies after a fixed pin, among refinements admitting it. On bounded \(U\) the common size is the largest number of distinct local patterns realizable by parallel solutions agreeing on one refinement everywhere. This requires only boundedly many copies.
+
+A two-site projection falls short of the product of its unary sizes exactly within a component with multiple readings; single-reading components may be split. At an anchor \(x\), all refinements admitting a fixed attainable value \(a_0\) have the same unary support \(U_x\) there, by rectangularity between the refinement and the anchor value. A pair of replicas tests whether \(a_0,a\) can occur at a common refinement. In any such fibre the component has size
+\[
+             \sum_{a\in U_x}\ \prod_{y\in C\setminus\{x\}}
+                         |\pr_y(F_q\cap\{s_x=a\})| .
+\]
+Each pinned projection size is determined by the bounded tests. The common-projection argument on the full \(C\), used only for correctness, makes this independent of the anchor and the initial refinement. Section~\ref{sec:induction} removes this explicit factorization hypothesis.
+
+
+\subsection{Boolean and three-element templates}
+A strongly balanced Boolean template is affine. To see this, take a nonempty basic relation and a maximal set of coordinates projecting onto a full cube. Each remaining coordinate is a function of these: a double extension at one input would extend to all inputs by rectangularity and contradict maximality. In the projected function graph, split off one free input bit from the other bits and the output. If flipping it leaves the output unchanged somewhere, the two rows meet, so by rectangularity the flip leaves it unchanged everywhere. Otherwise it always toggles the output. The function is therefore parity of a subset plus a constant. Conversely affine projection fibres have constant size on their rectangular support, giving strong balance. Empty relations impose a direct feasibility check.
+
+More generally, on the scalar domain \(\F_p\), a language of affine relations involving only unary and binary affine equations has an \(\FPC\) count. Remove free factors and process constant constraints separately. A nontrivial binary equation on two nonconstant coordinates is a bijection. In each component one anchor value determines its whole assignment; reachability on pairs (variable, value) checks consistency with cycles and pins. Multiply the number of admissible values once per component. Otherwise, parameterize a nonempty relation by independent coordinate projections. Some dependent coordinate has at least two nonzero coefficients. Pin the other free coordinates and project to \(z=ax+by+c\), \(ab\ne0\). The two unary sections at zero are bijective. Feeding their inverses into the displayed operation gives \(x+y-c\), whose section at \(2c\) adds \(c\). Thus the named language pp-defines addition and its exact count requires \(p\). Rank and nullity supply the upper bound.
+
+\begin{prop}\label{prop:three}
+On at most three elements the possible spectra \(S(B^+)\) of strongly balanced templates are \(\varnothing,\{2\},\{3\}\). Every one occurs on a three-element domain.
+\end{prop}
+\begin{proof}
+Two distinct nontrivial proper three-element partitions cannot permute: for \(01|2\) and \(0|12\) the pair \((0,2)\) belongs to their composite in just one order. Thus at most one proper nonzero congruence \(\mu\) exists, with class sizes one and two. Its quotient cannot be abelian, since \cite[Prop.~4.1]{bul} applied to the whole unary domain across the interval \([\mu,1]\) would equate these sizes. On this Taylor algebra, missing an arity-\(p^2\) weak near-unanimity term yields a \(p\)-affine homomorphic image of a subalgebra by Zhuk's fixed-arity theorem \cite[Lemma~4.11 and Theorem~4.13]{zhuk}. Conversely a weak near-unanimity of that arity cannot preserve the pinned scalar \(p\)-equations (all coefficients would be equal and would sum to one); the scalar pp-construction transfers the identity on the core \cite[Sec.~2]{spec}. A \(3\)-affine section exhausts the whole three-element algebra, whose heap has no two-element subalgebra. A \(2\)-section must be a two-element subalgebra or the excluded affine quotient. No larger prime can occur.
+
+Equality on three points realizes \(\varnothing\). For \(\{2\}\) take the ternary addition graph on a two-element subset, leaving the third point outside all rows. Incident variables solve a binary-field linear system, and each isolated variable contributes three. For \(\{3\}\) use addition on \(\F_3\). Pinning witnesses the required prime in each addition example.
+\end{proof}
+
+There is a direct description of the count on a three-element domain. Simple abelian full sorts use the ternary field. For a nonabelian monolith fold equal coordinate kernels as in Section~\ref{sec:induction}. In the simple case each remaining full sort contributes three. In the proper case its two-label quotient is nonabelian and each distinct full sort contributes its label's block size. Among the resulting two-element sorts, nonabelian positions are free up to bijective duplicates by the fork argument. They separate from the affine positions, whose joint image has order \(2^r\) by Lemma~\ref{lem:observe} applied to their unary quotient observations. Sum the products of the block sizes over the two readings per component.
+
+For a proper abelian monolith write \(*\) for its singleton block and identify the double block with \(\F_2\). Keep the full sorts' block labels and the proper nonabelian sorts' values in an actual image \(Q\); its nonabelian two-label sorts form independent bijection components. A full sort carries a data bit precisely at its double-block reading; a proper affine sort always carries a bit. For each primitive scope let \(R\) be its true projection and \(D_R(t)\) the affine fibre direction at a realizable local label \(t\), filled with zeros at inactive sites. Let \(P_t\) select the active positions. Given \(u,v\) above \(t'\) and \(w\) above \(t\), the tuple \(m(w,u,v)\) gives
+\[
+                      P_tD_R(t')\subseteq D_R(t).
+\]
+At common active sites this is the heap law; where \(t\) alone is active the other two entries equal \(*\). Applying the inclusion in both directions shows that \(D_R(t)\) is invariant under all \(P_{t'}\). Products of masks and their complements isolate the classes \(E\) of identical activation events. Thus the direction splits on those classes, and its restriction to \(E\) is common to all readings activating \(E\).
+
+True local projections ensure that global activation events restrict to exactly the local partition on each scope; binary pins compare events. On \(E\) assemble the bounded local annihilators of the corresponding restricted spaces as rows of \(M_E\), using any attainable local activating pattern. The direction at a realizable global label is the intersection of its primitive directions because the affine cosets have a common point. It follows that \(d_E=|E|-\rk_2 M_E\) gives the exponent on \(E\). A nonconstant event is a single reading of one independent component. With exponent zero for a missing event, and \(d_*\) for the always-active event, summation gives
+\[
+             |S|=2^{d_*}\prod_C(2^{d_{C,0}}+2^{d_{C,1}}).
+\]
+Empty products and missing always-active sites obey the same formula.
+
+\section{Nilpotent algebras, groups and fixed rings}\label{sec:concrete}
+\begin{theorem}[Nilpotent Mal'tsev algebras]\label{th:nil}
+Let \(B\) have a nonempty domain \(D\). If \(B\) admits a Mal'tsev polymorphism \(m\) for which \((D;m)\) is nilpotent, the prime divisors of \(|D|\) suffice for exact counting. If \(B\) admits a Mal'tsev polymorphism and its full idempotent polymorphism algebra is nilpotent, then \(S(B^+)\) consists exactly of the prime divisors of \(|D|\), and these primes are necessary and sufficient.
+\end{theorem}
+\begin{proof}
+In the respective signature take a central series \(0=\theta_0<\cdots<\theta_l=1\). Centrality means that each \(\theta_{i+1}/\theta_i\) is central on the quotient. Its blocks are torsors for one common finite abelian group \(V\) in the coherent coordinates of Section~\ref{sec:fibre}. For any basic operation the central term-matrix identity transports an input shift independently of the other arguments. Successive shifts add, so the changes in each slot define additive homomorphisms of displacement groups. Thus agreement up to \(V[p]\) for a prime \(p\mid|V|\) defines a compatible central sublayer. Quotient and repeat to obtain elementary layers.
+
+Let \(S_i\) denote the true image of \(S\) modulo \(\theta_i\). For each elementary layer use pairs of genuine solutions agreeing at every site modulo \(\theta_{i+1}\). On their images modulo \(\theta_i\) observe the vector of differences in the common central coordinates. Cocycle cancellation gives a subspace \(K_i\) over \(\F_{p_i}\). The operation \(m(w,s,t)\) translates a child of any parent by the displacement of the parallel pair \((s,t)\), and conversely two children of this parent have genuine lifts. Every fibre has cardinality \(|K_i|\). Hence
+\[
+                    |S|=\prod_i p_i^{\dim K_i}.
+\]
+The dimensions follow from Lemma~\ref{lem:observe} on the pair instances. All \(p_i\) divide \(|D|\), since the uniform layer orders of the unary algebra multiply to \(|D|\).
+
+For a chosen one-operation reduct, the layer links need only preserve \(m\). Add them and singleton pins to the fixed decision language. To justify support access, for any prime \(h\nmid |D|\) take the algebra generated by the \(h\) projections under \(m\) in \(D^{D^h}\). The preceding purely algebraic fibre argument applies to every nonempty \(m\)-closed subset of a power, so its size is prime to \(h\). Rotation of arguments fixes a term function, giving the expanded template a cyclic idempotent polymorphism of arity \(h\). This excludes \(L_h\): its idempotent polymorphisms are affine with sum of coefficients one, whereas cyclicity would give \(ha=1\) in \(\F_h\). This identity transfers along pp-constructions to the core. The prescribed-prime decision theorem thus gives the support queries in the stated fragment. In the full idempotent signature the central links are already compatible, and each nonzero elementary layer has the pulled-back parallelogram and scalar retract of Section~\ref{sec:fibre}. Every prime divisor is thereby necessary. For \(|D|=1\) the list is empty.
+\end{proof}
+
+Equality on \(p\) elements admits a nilpotent cyclic heap and already has its count in \(\FPC\). The Mal'tsev hypothesis in the full-signature clause is also essential. For the Boolean ternary graph of NAND, each polymorphism preserves NAND and its term operations, hence is a Boolean-algebra homomorphism from a finite cube to two elements. The preimage of one is a principal ultrafilter; the operation is a projection. Polynomials in the full idempotent algebra are projections or constants and satisfy \(C(1,1;0)\), yet there is no Mal'tsev polymorphism. With pins every Boolean relation is pp-definable (empty relations use inconsistent pins). Coding field elements by Boolean tuples gives \(S(B^+)\) equal to all primes.
+
+For a nonassociative example, the loop on \(\F_2^2\times\F_2\) with product
+\[
+       (u,s)(v,t)=(u+v,s+t+u_1u_2v_1)
+\]
+has central last bit and abelian quotient. Its Mal'tsev operation is \((x/y)z\). Use the automorphism \(\phi(u,s)=(u,s+u_1)\), impose \(y=x=\phi(x)\), and require \(z\) to have the same quotient as \(x\). The two separately projected equations on \(x,y\) allow four common quotient labels; exactly two have genuine lifts. The successive dimensions one and two give eight solutions. Here the loop supplies the polymorphism of the indicated constraints \cite{mom}.
+
+\subsection{Finite-group cosets and quasigroup graphs}
+For a fixed finite group \(G\), every bounded-arity language of left subgroup cosets in powers of \(G\) has exact counting in the characteristics dividing \(|G|\). Here is a direct calculation. Its heap \(xy^{-1}z\) generates, on \(h\)-ary projections, a coset in a power of \(G\). For a prime \(h\nmid |G|\), its size is prime to \(h\) by Lagrange's theorem. Rotation gives the cyclic term used above. The decision theorem therefore allows all required fixed subgroup restrictions and pins in those characteristics.
+
+Test feasibility. If a solution \(s\) exists, replacing every local left coset by its right-difference subgroup defines \(H\) with solution set \(sH\) for the original instance. Repeated argument places are diagonal inverse images under homomorphisms. Use pins to find the true unary groups \(D_x=\pr_x H\). Fix chief series in these finite groups, padding them by repetitions and subdividing each level into slots by simple type and prime while retaining the series order at every coordinate. For their terms \(L_{ix}\) put \(H_i=H\cap\prod_x L_{ix}\). The image of \(H_i\) in the product of chief factors at level \(i\) is \(H_i/H_{i-1}\); normality in \(H\) makes each unary image normal in \(D_x/L_{i-1,x}\). Minimal normality then makes it trivial or the entire chief factor. These bounded presentations by unary restrictions and the elimination of nonabelian simple factors occur in \cite[Prop.~3.2]{mom}.
+
+Split visible nonabelian chief factors \(S^a\) into their simple positions. A subdirect subgroup of a product of nonabelian simple groups is a product of diagonals: deleting the last factor either has full kernel on it or exhibits a surjection from the preceding product of diagonals. The commuting normal images of its factors force just one to map onto the last simple group. Thus true bijective binary projections identify the diagonals. A class of type \(S\) contributes \(|S|\). For an elementary \(p\)-factor apply the compatible-table matrix of Lemma~\ref{lem:observe} directly on the true projections of \(H_i\), now with \emph{free} mass on the empty table. Unary observations record quotient vectors. Point masses span their actual image, already a linear subspace, and \cite[Theorem~1.2(1)]{mom} puts every compatible expectation in its span. The same stacked-rank difference gives the dimension. Multiply the chief-layer indices to obtain \(|H|\).
+
+For the full coset language through arity three every prime \(p\mid |G|\) is necessary. An order-\(p\) subgroup supports the rows of \(L_p\) as cosets of a subgroup of \(G^3\). Thus \(A_5\) has spectrum \(\{2,3,5\}\) in this language. For equality and graphs \(y=gxg^{-1}\) for \emph{fixed} \(g\), propagation of permutations along each component gives the count in \(\FPC\). The binary relation of belonging to the same conjugacy class is an equivalence relation, likewise countable by component sizes. The ternary graph \(z=gxg^{-1}\) with \emph{variable} \(g\) instead pp-defines commutation by \(z=x\). The identity commutes with every element, but some pair fails to commute, so the support is nonrectangular and the template is unbalanced.
+
+For a single quasigroup multiplication graph on one common sort, the classification takes a familiar algebraic form: exact counting is definable precisely for central (\(T\)-)quasigroups, and their required primes are the divisors of the order. Recall that these have a presentation \(x\cdot y=f(x)+g(y)+c\) over an abelian group with \(f,g\) automorphisms; the medial subclass requires them to commute \cite{quasi}. Indeed a Mal'tsev polymorphism of the graph is a homomorphism of quasigroup powers. Choose \(a,b\) and take the principal loop isotope
+\(x+y=(x/b)\cdot(a\backslash y)\) with identity \(e=a\cdot b\). Idempotence makes the polymorphism commute with the indicated translations and their inverses, so it preserves \(+\). Applying it to the coordinatewise sum of \((x,e,e)\) and \((e,e,y)\) gives \(m(x,e,y)=x+y\). The homomorphism law then gives the medial identity for \(+\); substituting \(e\) gives commutativity and associativity. The Mal'tsev identities force \(m(x,y,z)=x-y+z\). The original translations preserve this heap and are affine bijections, proving the asserted form since \(x\cdot y=(x\cdot b)+(a\cdot y)\). Conversely the affine graph is a coset, and with pins the isotope defines group addition by fixed sections. Restricting to the pp-definable \(p\)-torsion and using the scalar retract proves necessity.
+
+\subsection{A rank formula over a fixed prime-power ring}
+For a fixed \(p,e\) and an \(m\times n\) matrix \(A\) over \(\Z/p^e\), let \(H_s=\operatorname{im}(A\bmod p^s)\), \(K_s=\ker(A\bmod p^s)\), \(1\le s\le e\). Exact kernel counting already follows from Baiandin's Theorem~W+ \cite{bai}. Apply it on the homogeneous solution space to degree-one forms in the residues of its coordinates. If \(J_s\) is its bounded Mahler-coordinate ideal span at weight \(1+p^{s-1}\) and \(L\) includes these coordinate functions into the same row space, then \(L^{-1}(\operatorname{im}J_s)=(\pi K_s)^\perp\), where \(\pi\) reduces the input vector modulo \(p\). Consequently \(\rk[J_s\mid L]-\rk J_s=\dim\pi K_s\). The kernel of \(K_s\to\pi K_s\) is \(pK_{s-1}\), canonically identifying the latter with a copy of \(K_{s-1}\); start at \(|K_0|=1\) and multiply by \(p^{\dim\pi K_s}\).
+
+There is a separate column-side expression using the truncated algebra of Peng and Wu \cite[Theorem~3.1]{dense}. Put \(d_s=p^{s-1}\) and discard monomials of degree greater than \(d_s\) in \(\F_p[t_1,\ldots,t_m]\). Write \(F(a)=\prod_i(1+t_i)^{a_i}-1\). Let \(M_s\) have as columns the coefficient vectors of \(t^\beta F(A_j)\), \(|\beta|<d_s\), and \(U_s\) those of the \(m\) pure powers \(t_i^{d_s}\). Then \(a\in H_s\) precisely if \(F(a)\in\operatorname{im}M_s\). Indeed \(1+F\) is multiplicative on sums. A nonzero cokernel element is detected by a homomorphism \(\chi\) to \(\Z/p^s\), embedding a cyclic summand of order \(p^t\) by multiplication by \(p^{s-t}\). The substitution \(t_i\mapsto(1+u)^{\chi(e_i)}-1\) in \(\F_p[u]/(u^{d_s+1})\) kills the ideal and detects that element because \(1+u\) has order \(p^s\).
+
+Frobenius gives \(F(d_s w)=\sum_i w_i t_i^{d_s}\). Therefore, with horizontal stacking,
+\[
+ \Delta_s=\rk_p[M_s\mid U_s]-\rk_p M_s,\quad
+ t_s=m-\Delta_s=\dim_{\F_p}(H_s\cap d_s(\Z/p^s)^m).
+\]
+Reduction \(H_s\to H_{s-1}\) has kernel of order \(p^{t_s}\). Hence
+\[
+             \log_p|K_e|=en-\sum_{s=1}^e t_s,\qquad
+             \dim_{\F_p}\pi K_s=n-t_s .
+\]
+In Smith coordinates \(t_s\) counts diagonal valuations \(<s\). With \(t_0=0\), \(t_s-t_{s-1}\) counts valuation \(s-1\), and \(\min(m,n)-t_e\) slots are zero at modulus \(p^e\), including valuations truncated at \(e\). For modulus four, \(r=\rk_2(A\bmod2)\) gives \(|K_2|=2^{n-r}2^{n-m+\Delta_2}\). Monomials are bounded multisets. Repeated orderings repeat rows or columns, using the coefficient of the multiset once per presentation. A feasible affine fibre has the kernel size; otherwise its count is zero. With no rows the count is \(p^{en}\); with no columns it is one exactly at zero right side. For ternary rows \(x+y+z=b\) modulo four, \(z+z+z=0\) pins zero and \(x+x+z=0\) restricts to \(\{0,2\}\). Right sides zero and two give the binary-field obstruction.
+
+
+\section{Dependencies and scope of verification}
+Table~\ref{tab:dependencies} records which external results supply the logical and algebraic inputs. The support oracle recognizes an extendible pattern. The moment theorem represents field-valued unary expectations on such patterns.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}Y@{}}
+\toprule
+Source and status & Mathematical input or conclusion\\
+\midrule
+Classical counting theorems &
+Bulatov--Dalmau's pp reduction \cite{bd}, Bulatov--Grohe's partition-function dichotomy \cite{bg}, Bulatov's congruence singularity and affine uniformity \cite{bul}, and Dyer--Richerby's effective strong-balance criterion \cite{dr}.\\[3pt]
+Classical algebra and logic &
+Freese--McKenzie on commutators \cite{fm}, Grädel--Pakusa on characteristic separation \cite[Thm.~3.3]{gp}, and Zhuk's fixed-arity theorem \cite[Thm.~4.13, preprint numbering]{zhuk}. \\[3pt]
+Decision preprints (2026) &
+Peng--Wu \cite[Thm.~1]{spec} supplies prescribed-prime support queries. The separate paper \cite[Thm.~3.1 and Lem.~4.1]{dense} supplies column-side compilation and first-order ternarization on ordered-base CFI structures.\\[3pt]
+Moment preprints (2026) &
+Wu--Peng \cite[Thm.~1.2(1), Prop.~3.2]{mom} supplies group-coset moments and chief-factor structure. Its bounded-scope \(p\)-group input is Goel \cite[Thm.~2.4(1), v4]{goel}.\\[3pt]
+Further algebraic inputs &
+Willard gives the elementary-block formulation \cite[Thm.~3.9]{will}.
+Baiandin's Theorem~W+ \cite{bai} already implies fixed-ring kernel counting by the annihilator of the residue image.\\[3pt]
+Analytic arguments here &
+Separation and measurement on a centralizer slice, joint admissibility and weighted elimination, and the exposed-edge reduction on unordered inputs give the exact-count classification.\\
+\bottomrule
+\end{tabularx}
+\caption{Scope of the results used in the proof. The counting and characteristic-separation theorems in the first two rows are published results.}
+\label{tab:dependencies}
+\end{table}
+
+The accompanying deterministic Python program checks finite instances by direct enumeration and exact arithmetic. It compares 368 matrix/exponent cases, including all 256 two-by-two matrices modulo four, and enumerates all 256 Boolean ternary relations. Across ten specified groups of order at most 72 it tests 190 abelian atom images and 301 fibres, of which 34 involve multiple centralizer groups. An independent group-coset comparison covers five groups. The face test includes scaled duplicate rows, off-face states, empty sides and isolated vertices. Other checks include the two choices of coordinates in \(C_3\rtimes C_4\), the failed \(4/5\) reconstruction, the order-eight loop, all sixteen parents in the 384-solution example, and the NAND polymorphisms through arity three. Separate analytic readings examined the weighted induction, the lower-bound interpretations and the subclass proofs. The general theorem depends on the cited preprints. There is no new end-to-end Lean~4 certificate.
+
+\Needspace{5\baselineskip}
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu formulated the exact-counting problem in prime-field rank logic, directed the proof strategy and take responsibility for the manuscript. Codex (GPT-6.2-Astra) and Antigravity assisted with proof exploration, finite verification and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bai} R. Baiandin. Linear equations over prime-power rings and coset CSPs in rank logic. Preprint (2026). \doi{10.5281/zenodo.24117673}.
+\bibitem{bul} A. A. Bulatov. The complexity of the counting constraint satisfaction problem. \emph{J. ACM} \textbf{60}(5) (2013), article 34, 1--41. \doi{10.1145/2528400}.
+\bibitem{bd} A. A. Bulatov and V. Dalmau. Towards a dichotomy theorem for the counting constraint satisfaction problem. \emph{Inform. Comput.} \textbf{205}(5) (2007), 651--678. \doi{10.1016/j.ic.2006.09.005}.
+\bibitem{bg} A. Bulatov and M. Grohe. The complexity of partition functions. \emph{Theoret. Comput. Sci.} \textbf{348}(2--3) (2005), 148--186. \doi{10.1016/j.tcs.2005.09.011}.
+\bibitem{bk} A. A. Bulatov and A. Kazeminia. Modular counting over 3-element and conservative domains. In \emph{STACS 2026}, LIPIcs \textbf{364}, 22:1--22:20. \doi{10.4230/LIPIcs.STACS.2026.22}.
+\bibitem{ch} N. Creignou and M. Hermann. Complexity of generalized satisfiability counting problems. \emph{Inform. Comput.} \textbf{125}(1) (1996), 1--12. \doi{10.1006/inco.1996.0016}.
+\bibitem{dw} A. Dawar and P. Wang. A definability dichotomy for finite valued CSPs. In \emph{CSL 2015}, LIPIcs \textbf{41}, 60--77. \doi{10.4230/LIPIcs.CSL.2015.60}.
+\bibitem{dr} M. Dyer and D. Richerby. An effective dichotomy for the counting constraint satisfaction problem. \emph{SIAM J. Comput.} \textbf{42}(3) (2013), 1245--1274. \doi{10.1137/100811258}. Preprint \ax{1003.3879}.
+\bibitem{fm} R. Freese and R. McKenzie. \emph{Commutator Theory for Congruence Modular Varieties}. London Mathematical Society Lecture Note Series 125. Cambridge University Press, 1987. \href{https://www.math.hawaii.edu/~ralph/Commutator/}{Authors' revised edition}.
+\bibitem{goel} D. Goel. Expanded version of \textquotedblleft Cohomological \(k\)-consistency decides coset CSPs over all finite solvable groups\textquotedblright. Preprint, expanded manuscript 2.11 (2026). \hx{2611.01494v4}.
+\bibitem{gp} E. Grädel and W. Pakusa. Rank logic is dead, long live rank logic! \emph{J. Symbolic Logic} \textbf{84}(1) (2019), 54--87. \doi{10.1017/jsl.2018.33}.
+\bibitem{graham} P. Graham. Counting homomorphisms modulo prime powers and classifying square-free graph targets. Preprint, 4 December 2026. \doi{10.5281/zenodo.24830025}.
+\bibitem{kb} A. Kazeminia and A. A. Bulatov. Modular counting CSP: reductions and algorithms. In \emph{STACS 2025}, LIPIcs \textbf{327}, 60:1--60:18. \doi{10.4230/LIPIcs.STACS.2025.60}.
+\bibitem{dense} Q. Peng and P. Wu. A prime-field rank logic dichotomy for finite-template CSPs. Preprint (2026). \hx{2612.00515v3}.
+\bibitem{spec} Q. Peng and P. Wu. Exact prime spectra of rank logic for finite-domain and valued CSPs. Preprint (2026). \doi{10.5281/zenodo.24923727}. Concept DOI \doi{10.5281/zenodo.24923726}.
+\bibitem{quasi} D. Stanovský and P. Vojtěchovský. Central and medial quasigroups of small order. \emph{Bul. Acad. Ştiinţe Repub. Mold. Mat.} (2016), no.~1, 24--40. \ax{1511.03534}.
+\bibitem{wang} P. Wang. \emph{Descriptive complexity of constraint problems}. PhD thesis, University of Cambridge, 2018. \doi{10.17863/CAM.23470}.
+\bibitem{will} R. Willard. Abelian congruences and similarity in varieties with a weak difference term. Preprint, revised July 2026. \ax{2502.20517v4}.
+\bibitem{mom} P. Wu and Q. Peng. Local moments and central lifting in cohomological consistency. Preprint (2026). \doi{10.5281/zenodo.24788160}.
+\bibitem{zhuk} D. Zhuk. Strong subalgebras and the constraint satisfaction problem. \emph{Mult.-Valued Log. Soft Comput.} \textbf{36}(4--5) (2021), 455--504. Theorem numbering from the 2020 preprint \ax{2005.00593}.
+\end{thebibliography}
+\end{document}
